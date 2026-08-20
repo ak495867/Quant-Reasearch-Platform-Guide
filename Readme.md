@@ -9,7 +9,7 @@ A quant research platform is not merely a notebook with a moving average and a s
 This guide builds a compact research platform in Python. The platform is intentionally small enough to understand in a notebook, but it is organized around production-minded boundaries:
 
 | Platform layer | Responsibility |
-|----------------|----------------|
+| --- | --- |
 | Data layer | Download, validate, align, and cache market data |
 | Feature layer | Convert raw observations into timestamped research variables |
 | Strategy layer | Turn feature history into signals or desired positions |
@@ -25,7 +25,7 @@ The platform uses public historical data from `yfinance` for a small educational
 ## Core Philosophy
 
 | Principle | What it means |
-|-----------|---------------|
+| --- | --- |
 | **Data before signals** | Validate the data contract before trusting any feature |
 | **Point-in-time logic** | A strategy can only use information available at the decision timestamp |
 | **Pure transformations** | Feature functions should be deterministic and easy to test |
@@ -42,15 +42,15 @@ The platform uses public historical data from `yfinance` for a small educational
 
 The platform uses a daily bar-based event loop. At each decision date `t`, the strategy sees features computed from data at or before `t`, produces desired weights, and applies them to returns from `t+1` onward. The one-period delay is deliberate.
 
-Let \(x_t\) be the feature matrix, \(s_t\) the signal, \(w_t\) the target portfolio weight, and \(r_{t+1}\) the next-period asset return. The simulation is:
+Let $$x_t$$ be the feature matrix, $$s_t$$ the signal, $$w_t$$ the target portfolio weight, and $$r_{t+1}$$ the next-period asset return. The simulation is:
 
-\[
+$$
 w_t = g(s_t, \text{risk limits}, \text{portfolio state}),
-\]
+$$
 
-\[
-r^p_{t+1} = w_t^\top r_{t+1} - c \cdot \|w_t - w_{t-1}\|_1,
-\]
+$$
+r^p_{t+1} = w_t^\top r_{t+1} - c \cdot \lVert w_t - w_{t-1} \rVert_1,
+$$
 
 where `c` is a cost rate per unit turnover. The platform records both gross and net returns so the cost impact is visible rather than buried under a rug labeled “implementation details.”
 
@@ -61,7 +61,7 @@ The architecture is deliberately modular. You should be able to replace the stra
 ## What You Will Build
 
 | Component | Notebook implementation |
-|-----------|-------------------------|
+| --- | --- |
 | Data universe | `SPY`, `QQQ`, `TLT`, `GLD` adjusted prices |
 | Data validation | Missing-value, duplicate-index, monotonic-date, and return checks |
 | Feature pipeline | Lagged momentum, moving-average gap, volatility, and cross-asset breadth |
@@ -524,7 +524,7 @@ Add exposure limits, leverage caps, concentration limits, sector or asset-class 
 ## Upgrade Program
 
 | Upgrade | Why it matters |
-|---------|----------------|
+| --- | --- |
 | **Point-in-time fundamentals** | Prevents revised financial information from appearing before it was published |
 | **Survivorship-free security master** | Preserves historical constituents and delisted instruments |
 | **Feature store** | Reuses versioned features without silently changing definitions |
@@ -587,7 +587,6 @@ This is not a live trading system, broker integration, investment recommendation
 
 ---
 
-**Project status:** Notebook-ready educational guide  
-**Recommended workflow:** Validate the data layer, run the backtest, inspect execution assumptions, save artifacts, and only then extend the platform.
+**Project status:** Notebook-ready educational guide**Recommended workflow:** Validate the data layer, run the backtest, inspect execution assumptions, save artifacts, and only then extend the platform.
 
 **Compliance note:** This guide is for research and analysis only, not personalized financial advice.
